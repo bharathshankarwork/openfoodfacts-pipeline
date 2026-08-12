@@ -15,3 +15,9 @@
 ## How I Used AI Tools
 
 ## Status Log
+
+What I built: A GitHub repo with a Python/data-project .gitignore, a containerized local Postgres database running via Docker Compose, secrets handled through a gitignored .env with a committed .env.example template, and a design doc scoping the source, schema grain, refresh cadence, and where the LLM layer will and won't be used.
+
+What broke: Docker Desktop initially failed because WSL2 wasn't installed; my first .env file silently saved empty because I didn't hit save in Notepad, which caused Postgres to start with blank credentials; and git refused to commit until I set my identity with git config --global user.email/user.name.
+
+What I learned: Docker containers only expose ports to localhost by default, so local dev databases aren't internet-exposed; .gitignore has to be verified with git status, not just trusted to exist; and picking a data grain (one row per product vs. per product-per-country) needs to be driven by the actual question I want to answer, not decided arbitrarily first.
