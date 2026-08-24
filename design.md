@@ -35,7 +35,7 @@ the project's questions are about overall nutrition/ingredient profile, not
 country-level breakdowns.
 
 ## Where the LLM layer adds value
-The LLM layer adds value to the allergens fields, which Open Food Facts stores as free text entered inconsistently by different contributors. The same allergen can appear as different abbreviations, casings, or different phrases across products. The local LLM instead classifies each product's raw allergen text into a fixed set of standard categories, producing a consistent field that the layer and any downstream BI tool can actually filter and aggregate on reliably.
+The LLM layer adds value to the categories_tag, which Open Food Facts stores as free text entered inconsistently by different contributors. The same allergen can appear as different abbreviations, casings, or different phrases across products. The local LLM instead classifies each product's raw allergen text into a fixed set of standard categories, producing a consistent field that the layer and any downstream BI tool can actually filter and aggregate on reliably.
 ## Where the LLM layer does NOT add value
 I deliberately do not use Claude to classify nutritional values such as sugar, fat, or salt levels, since these are already provided as clean numeric fields (e.g. sugars_100g). Classifying these into categories like 'high sugar' is a simple threshold rule, and using an LLM here would add cost, latency, and unpredictability with no accuracy benefit over deterministic logic.
 ## What "done" looks like
