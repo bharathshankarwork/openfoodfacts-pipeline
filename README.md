@@ -28,5 +28,11 @@ What I learned: Docker containers only expose ports to localhost by default, so 
 
 What I built: An ingestion script that pulls English-language breakfast products from Open Food Facts API, lands them raw into Postgres, automatically retries on failure with backoff, commits progress page-by-page and is safe to re-run without crashing or duplicating data.
 
+## Stage 2.0
+
+What I built: A dbt project connected to my local Postgres, with a staging model that types and cleans the raw JSON into proper columns, a marts model built on top for querying, an incremental materialisation on the staging layer, and auto-generated documentation with a lineage graph.
+
+Improvements: dbt distinguishes between source() and ref() for the tables dbt itself builds. The distinction is what lets it construct the dependency graph automatically. Also, my incremental model has a real limitation. Since my ingestion script updates fetched_at on every upsert even when content hasn't changed, my incremental filter would still reprocess every row rather than only genuinely new ones.
+
 
 
