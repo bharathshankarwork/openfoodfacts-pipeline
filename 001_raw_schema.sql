@@ -13,9 +13,9 @@ CREATE TABLE IF NOT EXISTS raw.products (
     raw_json    JSONB NOT NULL
 );
 
--- Stage 1.4: run metadata — one row per ingestion run, so you (and later,
--- a hiring manager reading your README) can see run history: when it ran,
--- how many rows, and whether it succeeded.
+-- Run metadata: one row per ingestion run, giving a queryable history of
+-- when each run happened, how many rows it processed, and whether it
+-- succeeded — useful for debugging and auditing pipeline health.
 CREATE TABLE IF NOT EXISTS raw.ingestion_runs (
     run_id             SERIAL PRIMARY KEY,
     started_at         TIMESTAMPTZ NOT NULL,
