@@ -34,5 +34,8 @@ What I built: A dbt project connected to my local Postgres, with a staging model
 
 Improvements: dbt distinguishes between source() and ref() for the tables dbt itself builds. The distinction is what lets it construct the dependency graph automatically. Also, my incremental model has a real limitation. Since my ingestion script updates fetched_at on every upsert even when content hasn't changed, my incremental filter would still reprocess every row rather than only genuinely new ones.
 
+## Stage 3.0
+
+Quality triage: when a dbt test fails, the failure details (test name, error message, count of row failing) are automatically fed to a locally-hosted LLM (via Ollama), which generates a plain-English summary of what likely broke and why, written to triage_report.md. This is an assistive tool which helps a human quickly understand a failure without reading raw JSON, but it does not replace the dbt tests themselves, and no automated action is taken based on its output. 
 
 
