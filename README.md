@@ -9,6 +9,7 @@
 ## Design Decisions
 
 ## Data Quality Approach
+Test severity approach follows a simple rule: structural integrity checks(not_null and unique on code, the products-to-enrichment relationship, valid category values, and the sugars_100g physical range check) fail the build, since failure here means genuinely corrupted or broken data. The category null-rate check (fails if over 20% of products lack a classification) is set to warn rather than show an error. A temporarily elevated null rate is expected to behave when enrichment lags behind fresh ingestion, not necessarily a bug worth blocking the pipeline over.
 
 ## LLM Layer (cost, caching, evaluation)
 
