@@ -36,6 +36,6 @@ Improvements: dbt distinguishes between source() and ref() for the tables dbt it
 
 ## Stage 3.0
 
-Quality triage: when a dbt test fails, the failure details (test name, error message, count of row failing) are automatically fed to a locally-hosted LLM (via Ollama), which generates a plain-English summary of what likely broke and why, written to triage_report.md. This is an assistive tool which helps a human quickly understand a failure without reading raw JSON, but it does not replace the dbt tests themselves, and no automated action is taken based on its output. 
+Quality triage: when a dbt test fails, the failure details (test name, error message, count of row failing) are automatically fed to a locally-hosted LLM (via Ollama), which generates a plain-English summary of what likely broke and why, written to triage_report.md. This is an assistive tool which helps a human quickly understand a failure without reading raw JSON, but it does not replace the dbt tests themselves, and no automated action is taken based on its output. Model and column description in the dbt project were first drafted using a locally-hosted LLM, and then manually reviewed and corrected for accuracy before being added to the schema files.
 
 
