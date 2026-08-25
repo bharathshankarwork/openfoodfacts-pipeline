@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: products
+    columns:
+      - name: category
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['cereal', 'beverage', 'dairy', 'spread', 'snack', 'other']

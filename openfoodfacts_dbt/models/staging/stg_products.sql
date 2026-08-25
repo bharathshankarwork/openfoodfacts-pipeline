@@ -1,4 +1,5 @@
 {{ config(materialized='incremental', unique_key='code') }}
+
 select
     code,
     lc,
@@ -11,6 +12,7 @@ select
     raw_json->'allergens_tags' as allergens_tags,
     raw_json->'countries_tags' as countries_tags
 from {{ source('raw', 'products') }}
+
 {% if is_incremental() %}
 where fetched_at > (select max(fetched_at) from {{ this }})
 {% endif %}

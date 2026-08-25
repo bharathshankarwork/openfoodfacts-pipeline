@@ -1,12 +1,14 @@
 select
-    code,
-    lc,
-    fetched_at,
-    product_name,
-    ingredients_text,
-    sugars_100g,
-    categories_tags,
-    allergens,
-    allergens_tags,
-    countries_tags
-from {{ ref('stg_products') }}
+    p.code,
+    p.lc,
+    p.fetched_at,
+    p.product_name,
+    p.ingredients_text,
+    p.sugars_100g,
+    p.categories_tags,
+    p.allergens,
+    p.allergens_tags,
+    p.countries_tags,
+    e.category
+from {{ ref('stg_products') }} p
+left join {{ ref('stg_category_enrichment') }} e on p.code = e.code

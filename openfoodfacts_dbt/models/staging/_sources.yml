@@ -6,3 +6,4 @@ sources:
     tables:
       - name: products
       - name: ingestion_runs
+      - name: category_enrichment
