@@ -1,6 +1,7 @@
 import hashlib
-import requests
 import json
+
+import requests
 
 ALLOWED_CATEGORIES = {"cereal", "spread", "beverage", "dairy", "snack", "other"}
 
@@ -10,6 +11,7 @@ def hash_input(tags: list) -> str:
     return hashlib.sha256(joined.encode()).hexdigest()
 
 from ingest import get_db_connection
+
 
 def get_cached_category(cur, code, input_hash):
     cur.execute(
@@ -49,7 +51,6 @@ def call_ollama(prompt):
             print("Timed out twice, giving up")
             return None
 
-import json
 
 def parse_and_validate(raw_text, batch):
     valid = {}

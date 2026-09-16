@@ -1,5 +1,7 @@
 import json
+
 from enrich import call_ollama
+
 
 def load_failures():
     with open("openfoodfacts_dbt/target/run_results.json") as f:

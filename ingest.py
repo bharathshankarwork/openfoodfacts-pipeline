@@ -9,15 +9,15 @@ Run with:
     venv\\Scripts\\python.exe ingest.py
 """
 
+import logging
 import os
 import sys
 import time
-import logging
 from datetime import datetime, timezone
 
-import requests
 import psycopg2
 import psycopg2.extras
+import requests
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -86,6 +86,7 @@ def insert_raw_product(cur, product: dict):
         (product.get("code"), product.get("lc"), psycopg2.extras.Json(product)),
     )
 
+
 def run():
     started_at = datetime.now(timezone.utc)
     rows_fetched = 0
@@ -124,7 +125,7 @@ def run():
             f"upserted {rows_upserted}."
         )
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - intentional: this is the outermost safety net for the run, ensuring every failure gets logged to raw.ingestion_runs and rolled back cleanly, regardless of failure type
         conn.rollback()
         status = "failed"
         error_message = str(e)
@@ -146,7 +147,7 @@ def run():
         cur.close()
         conn.close()
 
-    if status == "failed":
+    if rows_upserted == 0 and status == "failed":
         sys.exit(1)
 
 

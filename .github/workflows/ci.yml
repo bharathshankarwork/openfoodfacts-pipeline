@@ -1,0 +1,38 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  lint-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install ruff dbt-postgres
+      - name: Lint Python
+        run: ruff check .
+      - name: Create dummy dbt profile
+        run: |
+          mkdir -p ~/.dbt
+          cat > ~/.dbt/profiles.yml << EOF
+          openfoodfacts_dbt:
+            target: ci
+            outputs:
+              ci:
+                type: postgres
+                host: localhost
+                user: dummy
+                password: dummy
+                port: 5432
+                dbname: dummy
+                schema: public
+                threads: 1
+          EOF
+      - name: dbt parse (syntax check only, no live DB needed)
+        working-directory: openfoodfacts_dbt
+        run: dbt parse

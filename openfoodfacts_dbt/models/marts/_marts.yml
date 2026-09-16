@@ -2,9 +2,20 @@ version: 2
 
 models:
   - name: products
+    description: "The final joined view combining product data with its enriched category, ready for BI/reporting."
     columns:
       - name: category
+        description: "The classified product category, assigned by a locally-hosted LLM based on the product's raw, inconsistently-tagged category data."
         tests:
           - accepted_values:
               arguments:
-                values: ['cereal', 'beverage', 'dairy', 'spread', 'snack', 'other']
+                values: ['cereal', 'spread', 'beverage', 'dairy', 'snack', 'other']
+      - name: code
+        description: "The unique barcode of the product."
+        tests:
+          - not_null
+          - unique
+      - name: categories_tags
+        description: "The original, raw category tags provided by Open Food Facts."
+      - name: allergens
+        description: "Free-text information about allergens reported by the product's contributor."

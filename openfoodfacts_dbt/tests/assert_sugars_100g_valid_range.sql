@@ -1,0 +1,1 @@
+select * from {{ ref('products') }} where sugars_100g < 0 or sugars_100g > 100

@@ -5,5 +5,9 @@ sources:
     schema: raw
     tables:
       - name: products
+        loaded_at_field: fetched_at
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 168, period: hour}
       - name: ingestion_runs
       - name: category_enrichment
