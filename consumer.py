@@ -1,7 +1,9 @@
+import json
+
 import psycopg2
 import psycopg2.extras
-import json
 from confluent_kafka import Consumer
+
 from producer import get_db_connection
 
 consumer = Consumer({

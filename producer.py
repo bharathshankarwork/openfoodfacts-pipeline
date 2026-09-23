@@ -1,12 +1,14 @@
+import json
 import os
 import time
-import json
-import requests
-import psycopg2
 from datetime import datetime, timezone
-from dotenv import load_dotenv
+
+import psycopg2
+import requests
 from confluent_kafka import Producer
-from ingest import SEARCH_URL, CATEGORY, PAGE_SIZE, FIELDS, HEADERS
+from dotenv import load_dotenv
+
+from ingest import CATEGORY, FIELDS, HEADERS, PAGE_SIZE, SEARCH_URL
 
 load_dotenv()
 
@@ -95,7 +97,7 @@ def run():
                 break
             page += 1
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - intentional: outermost safety net ensuring finally always persists newest_seen and closes connections, regardless of failure type
         print(f"Producer run failed: {e}")
 
     finally:
