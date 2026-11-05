@@ -264,3 +264,7 @@ This project used two genuinely different kinds of AI assistance, and this secti
 **What broke:** Open Food Facts returned real `503` outages three separate times while I was building and testing this stage. Early on, before I added retry logic to the producer, one of those outages crashed the script with a raw traceback and left the database connection open. I also had a genuine design bug, not just a typo: my `.env` file had drifted out of sync with the actual Postgres role baked into the Docker volume (`off_user` vs. what `.env` said), which took real debugging to track down via `docker exec ... env` rather than guessing.
 
 **What I learned:** The choice between Kafka's auto-commit and manual-commit offset strategies is a real trade-off, not a default to accept blindly — auto-commit risks silently losing a message forever if a crash happens between reading it and finishing the write, while manual commit (after the write succeeds) can cause a duplicate reprocess, which is harmless here specifically because my Postgres write is an idempotent upsert. I chose manual commit deliberately once I reasoned through which failure mode was actually worse for a data pipeline. I also learned that Docker volumes persist credentials from whenever they were first initialized — editing `.env` afterward doesn't retroactively change a role that already exists inside the database.
+
+## Dashboard
+
+![Power BI dashboard](docs/dashboard/dashboard.png)
