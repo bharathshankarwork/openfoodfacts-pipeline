@@ -1,5 +1,4 @@
 -- Stage 1.5: raw schema for landing Open Food Facts data exactly as fetched.
--- Run this once against your local Postgres before running ingest.py.
 
 CREATE SCHEMA IF NOT EXISTS raw;
 
@@ -13,7 +12,7 @@ CREATE TABLE IF NOT EXISTS raw.products (
     raw_json    JSONB NOT NULL
 );
 
--- Run metadata: one row per ingestion run, giving a queryable history of
+-- Run the metadata: one row per ingestion run, giving a queryable history of
 -- when each run happened, how many rows it processed, and whether it
 -- succeeded — useful for debugging and auditing pipeline health.
 CREATE TABLE IF NOT EXISTS raw.ingestion_runs (
