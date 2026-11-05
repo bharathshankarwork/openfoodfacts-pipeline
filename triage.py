@@ -1,6 +1,7 @@
 import json
 
 from enrich import call_ollama
+from enrich import get_db_connection  # used to read the failing rows
 
 
 def load_failures():
@@ -9,12 +10,30 @@ def load_failures():
     failures = [r for r in data["results"] if r["status"] != "pass"]
     return failures
 
-def build_triage_prompt(failure):
-    return f"""A dbt test failed. Explain in plain English what this likely means and possible causes, in 2-3 sentences.
+
+def load_failing_values(failure):
+    # Table name from the dbt test error: dbt_test__audit.<test name>
+    table = "dbt_test__audit.accepted_values_products_7f184c856810c925026972ba4adb5515"
+    conn = get_db_connection()
+    try:
+        cur = conn.cursor()
+        cur.execute(f"select value_field, n_records from {table}")
+        rows = cur.fetchall()
+        cur.close()
+        return rows
+    finally:
+        conn.close()
+
+
+def build_triage_prompt(failure, failing_values):
+    lines = "\n".join(f"- {value}: {count} row(s)" for value, count in failing_values)
+    return f"""A dbt test failed. Using only the context below, name the failing values and row counts, and give the most likely cause in 2-3 sentences. If the context is insufficient, say so rather than guess. Do not suggest changing the test to make it pass.
 Test: {failure['unique_id']}
-Message: {failure['message']}
-Failing rows: {failure['failures']}
+Failing values:
+{lines}
 """
+
+
 def run():
     failures = load_failures()
     if not failures:
@@ -23,12 +42,14 @@ def run():
 
     summaries = []
     for failure in failures:
-        prompt = build_triage_prompt(failure)
+        failing_values = load_failing_values(failure)
+        prompt = build_triage_prompt(failure, failing_values)
         summary = call_ollama(prompt)
         summaries.append(f"## {failure['unique_id']}\n\n{summary}\n")
 
     with open("triage_report.md", "w") as f:
         f.write("\n".join(summaries))
+
 
 if __name__ == "__main__":
     run()
