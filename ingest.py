@@ -13,7 +13,7 @@ import logging
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import psycopg2
 import psycopg2.extras
@@ -88,7 +88,7 @@ def insert_raw_product(cur, product: dict):
 
 
 def run():
-    started_at = datetime.now(timezone.utc)
+    started_at = datetime.now(UTC)
     rows_fetched = 0
     rows_kept_english = 0
     rows_upserted = 0
@@ -132,7 +132,7 @@ def run():
         logger.error(f"Run failed: {e}")
 
     finally:
-        finished_at = datetime.now(timezone.utc)
+        finished_at = datetime.now(UTC)
         cur.execute(
             """
             INSERT INTO raw.ingestion_runs
