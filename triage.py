@@ -1,7 +1,9 @@
 import json
 
-from enrich import call_ollama
-from enrich import get_db_connection  # used to read the failing rows
+from enrich import (
+    call_ollama,
+    get_db_connection,  # used to read the failing rows
+)
 
 
 def load_failures():
