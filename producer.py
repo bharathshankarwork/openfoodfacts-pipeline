@@ -1,7 +1,7 @@
 import json
 import os
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import psycopg2
 import requests
@@ -61,51 +61,3 @@ def fetch_page(page: int) -> dict:
     }
     for attempt in range(3):
         try:
-            response = requests.get(SEARCH_URL, params=params, headers=HEADERS, timeout=15)
-            response.raise_for_status()
-            return response.json()
-        except requests.RequestException as e:
-            print(f"Attempt {attempt + 1} failed: {e}")
-            time.sleep(2 ** attempt)
-    raise RuntimeError(f"Failed to fetch page {page} after 3 attempts")
-
-def run():
-    conn = get_db_connection()
-    cur = conn.cursor()
-    last_polled_at = get_last_polled_at(cur)
-    newest_seen = last_polled_at
-
-    try:
-        page = 1
-        while page <= MAX_PAGES:
-            data = fetch_page(page)
-            products = data.get("products", [])
-            if not products:
-                break
-
-            stop = False
-            for product in products:
-                product_time = datetime.fromtimestamp(product.get("last_modified_t"), tz=timezone.utc)
-                if product_time > last_polled_at:
-                    send_event(product)
-                    newest_seen = max(newest_seen, product_time)
-                else:
-                    stop = True
-                    break
-
-            if stop:
-                break
-            page += 1
-
-    except Exception as e:  # noqa: BLE001 - intentional: outermost safety net ensuring finally always persists newest_seen and closes connections, regardless of failure type
-        print(f"Producer run failed: {e}")
-
-    finally:
-        cur.execute("UPDATE raw.producer_state SET last_polled_at = %s", (newest_seen,))
-        conn.commit()
-        producer.flush()
-        cur.close()
-        conn.close()
-
-if __name__ == "__main__":
-    run()
