@@ -116,7 +116,7 @@ Source freshness is checked against `raw.products.fetched_at`, warning after 24 
 
 **Cost control:** since this runs on a local model, there is no per-token API cost. The real cost is local compute time, which was reasoned about during batch-size tuning above.
 
-**Quality triage (Stage 3.3):** when a dbt test fails, `triage.py` feeds the failure details to the local model to produce a plain-English summary of what likely broke, written to `triage_report.md`. This assists a human doing triage; it does not replace the tests themselves, and is not treated as a source of truth about data quality. Update v2 the prompt now includes the failiing values from the dbt audit table and that the output was checked against an induced failure.
+**Quality triage (Stage 3.3):** when a dbt test fails, `triage.py` feeds the failure details to the local model to produce a plain-English summary of what likely broke, written to `triage_report.md`. This assists a human doing triage; it does not replace the tests themselves, and is not treated as a source of truth about data quality. Version 2 of the prompt now includes the failing values.
 
 **AI-drafted documentation (Stage 3.4):** initial dbt model and column descriptions in `_staging.yml` and `_marts.yml` were first-drafted by the local model, then manually reviewed and corrected before being committed. They are AI-drafted and human-reviewed, not AI-authored and unreviewed.
 
